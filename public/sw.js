@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zumbido-05-v5';
+const CACHE_NAME = 'zumbido-05-v6';
 const STATIC_SHELL = [
   '/',
   '/manifest.json',

@@ -63,32 +63,40 @@ export default function CreateGroupModal({
   };
 
   return (
-    <div className="z05-modal-overlay" onClick={onClose}>
-      <div className="xp-window z05-modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 400 }}>
-        <div className="xp-titlebar">
-          <div className="xp-titlebar-title">
-            <span style={{ fontSize: 14 }}>👥</span>
+    <div className="c05-modal-backdrop" onClick={onClose}>
+      <div
+        className="c05-window focused"
+        style={{ position: 'relative', width: 410, maxWidth: '94vw', maxHeight: '88vh' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="c05-window-titlebar" style={{ cursor: 'default' }}>
+          <div className="c05-window-title">
+            <span>👥</span>
             <span>{isInviteMode ? `Invitar a "${existingGroup.name}"` : 'Nueva Sala Grupal'}</span>
           </div>
-          <div className="xp-titlebar-controls">
-            <button type="button" className="xp-btn-control xp-btn-close" onClick={onClose} title="Cerrar">✕</button>
+          <div className="c05-window-controls">
+            <button type="button" className="c05-control-btn c05-btn-close" onClick={onClose} title="Cerrar">✕</button>
           </div>
         </div>
 
-        <form className="xp-window-body" onSubmit={handleSubmit}>
+        <form
+          className="c05-window-body"
+          style={{ padding: 14, gap: 10, overflowY: 'auto' }}
+          onSubmit={handleSubmit}
+        >
           {error && (
-            <div className="z05-alert z05-alert-error" style={{ marginBottom: 10 }}>
-              {error}
+            <div className="z05-alert-error">
+              ⚠️ {error}
             </div>
           )}
 
           {!isInviteMode && (
             <>
-              <div className="z05-field" style={{ marginBottom: 10 }}>
-                <label className="z05-label">Nombre de la sala</label>
+              <div className="z05-form-group">
+                <label>Nombre de la sala:</label>
                 <input
                   type="text"
-                  className="xp-input"
+                  className="c05-input"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={50}
@@ -97,8 +105,8 @@ export default function CreateGroupModal({
                 />
               </div>
 
-              <div className="z05-field" style={{ marginBottom: 10 }}>
-                <label className="z05-label">Ícono de la sala</label>
+              <div className="z05-form-group">
+                <label>Ícono de la sala:</label>
                 <div className="z05-group-avatar-row">
                   {GROUP_AVATARS.map((em) => (
                     <button
@@ -115,8 +123,8 @@ export default function CreateGroupModal({
             </>
           )}
 
-          <div className="z05-field" style={{ marginBottom: 12 }}>
-            <label className="z05-label">
+          <div className="z05-form-group">
+            <label>
               {isInviteMode ? 'Selecciona contactos a invitar:' : 'Participantes (selecciona 1 o más contactos):'}
             </label>
             <div className="z05-group-checklist">
@@ -148,13 +156,13 @@ export default function CreateGroupModal({
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-            <button type="button" className="xp-btn" onClick={onClose} disabled={busy}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4 }}>
+            <button type="button" className="c05-btn" onClick={onClose} disabled={busy}>
               Cancelar
             </button>
             <button
               type="submit"
-              className="xp-btn xp-btn-primary"
+              className="c05-btn c05-btn-primary"
               disabled={busy || selectableFriends.length === 0}
             >
               {busy ? 'Guardando...' : isInviteMode ? 'Agregar a la sala' : 'Crear sala'}

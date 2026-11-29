@@ -41,19 +41,26 @@ export default function RetroPlayerModal({ onClose, onApplySongStatus }) {
   };
 
   return (
-    <div className="z05-modal-overlay" onClick={onClose}>
-      <div className="xp-window z05-modal-card z05-player-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 400 }}>
-        <div className="xp-titlebar">
-          <div className="xp-titlebar-title">
-            <span style={{ fontSize: 15 }}>🎧</span>
+    <div className="c05-modal-backdrop" onClick={onClose}>
+      <div
+        className="c05-window focused z05-player-modal"
+        style={{ position: 'relative', width: 400, maxWidth: '94vw', maxHeight: '88vh' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="c05-window-titlebar" style={{ cursor: 'default' }}>
+          <div className="c05-window-title">
+            <span>🎧</span>
             <span>Reproductor 05 — Estilo Clásico</span>
           </div>
-          <div className="xp-titlebar-controls">
-            <button type="button" className="xp-btn-control xp-btn-close" onClick={onClose} title="Cerrar">✕</button>
+          <div className="c05-window-controls">
+            <button type="button" className="c05-control-btn c05-btn-close" onClick={onClose} title="Cerrar">✕</button>
           </div>
         </div>
 
-        <div className="xp-window-body z05-player-body">
+        <div
+          className="c05-window-body z05-player-body"
+          style={{ padding: 12, gap: 8, overflowY: 'auto' }}
+        >
           {/* WMP-style dark metallic screen + equalizer */}
           <div className="z05-player-screen">
             <div className="z05-player-eq" aria-hidden="true">
@@ -85,12 +92,12 @@ export default function RetroPlayerModal({ onClose, onApplySongStatus }) {
           {/* Transport controls & Volume */}
           <div className="z05-player-controls">
             <div className="z05-player-buttons">
-              <button type="button" className="xp-btn" onClick={handlePrev} title="Anterior">⏮</button>
-              <button type="button" className="xp-btn xp-btn-primary" onClick={handleTogglePlay} style={{ minWidth: 92 }}>
+              <button type="button" className="c05-btn" onClick={handlePrev} title="Anterior">⏮</button>
+              <button type="button" className="c05-btn c05-btn-primary" onClick={handleTogglePlay} style={{ minWidth: 92 }}>
                 {player.isPlaying ? '⏸ Pausar' : '▶ Reproducir'}
               </button>
-              <button type="button" className="xp-btn" onClick={handleNext} title="Siguiente">⏭</button>
-              <button type="button" className="xp-btn" onClick={stopTrackLoop} title="Detener">⏹</button>
+              <button type="button" className="c05-btn" onClick={handleNext} title="Siguiente">⏭</button>
+              <button type="button" className="c05-btn" onClick={stopTrackLoop} title="Detener">⏹</button>
             </div>
 
             <label className="z05-player-volume">
@@ -127,12 +134,12 @@ export default function RetroPlayerModal({ onClose, onApplySongStatus }) {
           <div className="z05-player-footer">
             <button
               type="button"
-              className="xp-btn xp-btn-primary"
+              className="c05-btn c05-btn-primary"
               onClick={() => onApplySongStatus?.(`(8) ${currentTrack.statusText}`)}
             >
               🎵 Poner en mi estado (8)
             </button>
-            <button type="button" className="xp-btn" onClick={onClose}>
+            <button type="button" className="c05-btn" onClick={onClose}>
               Cerrar
             </button>
           </div>

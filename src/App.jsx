@@ -177,11 +177,15 @@ export default function App() {
     mq.addEventListener('change', onChange);
 
     const updateViewportHeight = () => {
-      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const vv = window.visualViewport;
+      const h = vv ? vv.height : window.innerHeight;
+      const t = vv ? vv.offsetTop : 0;
       document.documentElement.style.setProperty('--vvh', `${h}px`);
+      document.documentElement.style.setProperty('--vvt', `${t}px`);
     };
     updateViewportHeight();
     window.visualViewport?.addEventListener('resize', updateViewportHeight);
+    window.visualViewport?.addEventListener('scroll', updateViewportHeight);
     window.addEventListener('resize', updateViewportHeight);
 
     const handleBeforeInstall = (e) => {
@@ -193,6 +197,7 @@ export default function App() {
     return () => {
       mq.removeEventListener('change', onChange);
       window.visualViewport?.removeEventListener('resize', updateViewportHeight);
+      window.visualViewport?.removeEventListener('scroll', updateViewportHeight);
       window.removeEventListener('resize', updateViewportHeight);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
     };

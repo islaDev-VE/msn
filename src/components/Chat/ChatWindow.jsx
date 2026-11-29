@@ -500,8 +500,8 @@ export default function ChatWindow({
               <div className="z05-group-header-actions">
                 <button
                   type="button"
-                  className="xp-btn"
-                  style={{ padding: '3px 8px', fontSize: 11 }}
+                  className="c05-btn"
+                  style={{ padding: '4px 8px', fontSize: 11 }}
                   onClick={() => onInviteGroupMembers?.(group)}
                   title="Invitar más contactos a esta sala"
                 >
@@ -509,8 +509,8 @@ export default function ChatWindow({
                 </button>
                 <button
                   type="button"
-                  className="xp-btn"
-                  style={{ padding: '3px 8px', fontSize: 11, color: '#a51d24' }}
+                  className="c05-btn c05-btn-danger"
+                  style={{ padding: '4px 8px', fontSize: 11 }}
                   onClick={() => onLeaveGroup?.(group.id)}
                   title="Salir de esta sala grupal"
                 >
@@ -722,16 +722,16 @@ export default function ChatWindow({
               </span>
               <button
                 type="button"
-                className="xp-btn xp-btn-primary"
-                style={{ padding: '3px 8px', fontSize: 11 }}
+                className="c05-btn c05-btn-primary"
+                style={{ padding: '4px 8px', fontSize: 11 }}
                 onClick={() => stopVoiceRecording(false)}
               >
                 ⏹ Terminar
               </button>
               <button
                 type="button"
-                className="xp-btn"
-                style={{ padding: '3px 8px', fontSize: 11 }}
+                className="c05-btn"
+                style={{ padding: '4px 8px', fontSize: 11 }}
                 onClick={() => stopVoiceRecording(true)}
               >
                 ✖ Cancelar
@@ -747,16 +747,16 @@ export default function ChatWindow({
               <audio controls src={voiceDraft.dataUrl} style={{ height: 28, maxWidth: 190 }} />
               <button
                 type="button"
-                className="xp-btn xp-btn-primary"
-                style={{ padding: '3px 8px', fontSize: 11 }}
+                className="c05-btn c05-btn-primary"
+                style={{ padding: '4px 8px', fontSize: 11 }}
                 onClick={handleSendVoiceDraft}
               >
                 Enviar audio
               </button>
               <button
                 type="button"
-                className="xp-btn"
-                style={{ padding: '3px 8px', fontSize: 11 }}
+                className="c05-btn"
+                style={{ padding: '4px 8px', fontSize: 11 }}
                 onClick={() => setVoiceDraft(null)}
               >
                 🗑 Descartar
@@ -775,8 +775,8 @@ export default function ChatWindow({
               </div>
               <button
                 type="button"
-                className="xp-btn"
-                style={{ padding: '1px 6px', fontSize: 11 }}
+                className="c05-btn"
+                style={{ padding: '2px 7px', fontSize: 11 }}
                 onClick={() => setReplyingTo(null)}
                 title="Cancelar respuesta"
               >
@@ -920,9 +920,10 @@ export default function ChatWindow({
 
           {/* Emoticons Popup */}
           {showEmoticons && (
-            <div className="z05-popup-panel" style={{ bottom: 80, left: 20 }}>
-              <div style={{ fontSize: 11, fontWeight: 'bold', marginBottom: 4, color: '#0b3474' }}>
-                Emoticonos clásicos:
+            <div className="z05-popup-panel" style={{ bottom: 92, left: 20 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, fontWeight: 'bold', marginBottom: 6, color: '#0b3474' }}>
+                <span>Emoticonos clásicos:</span>
+                <button type="button" className="z05-msg-action-btn" onClick={() => setShowEmoticons(false)} title="Cerrar">✕</button>
               </div>
               <div className="z05-emoticons-grid">
                 {RETRO_EMOTICONS.map((emo) => (
@@ -944,9 +945,10 @@ export default function ChatWindow({
 
           {/* Colors Popup */}
           {showColors && (
-            <div className="z05-popup-panel" style={{ bottom: 80, left: 80 }}>
-              <div style={{ fontSize: 11, fontWeight: 'bold', marginBottom: 4, color: '#0b3474' }}>
-                Color de fuente:
+            <div className="z05-popup-panel" style={{ bottom: 92, left: 80 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, fontWeight: 'bold', marginBottom: 6, color: '#0b3474' }}>
+                <span>Color de fuente:</span>
+                <button type="button" className="z05-msg-action-btn" onClick={() => setShowColors(false)} title="Cerrar">✕</button>
               </div>
               <div className="z05-colors-grid">
                 {CHAT_COLORS.map((c) => (
@@ -966,9 +968,10 @@ export default function ChatWindow({
 
           {/* Winks Popup */}
           {showWinks && (
-            <div className="z05-popup-panel" style={{ bottom: 80, left: 120 }}>
-              <div style={{ fontSize: 11, fontWeight: 'bold', marginBottom: 4, color: '#0b3474' }}>
-                Enviar un guiño animado:
+            <div className="z05-popup-panel" style={{ bottom: 92, left: 120 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, fontWeight: 'bold', marginBottom: 6, color: '#0b3474' }}>
+                <span>Enviar un guiño animado:</span>
+                <button type="button" className="z05-msg-action-btn" onClick={() => setShowWinks(false)} title="Cerrar">✕</button>
               </div>
               <div className="z05-winks-grid">
                 {WINKS_CATALOG.map((w) => (
@@ -1002,9 +1005,14 @@ export default function ChatWindow({
                   fontWeight: isBold ? 'bold' : 'normal',
                   fontStyle: isItalic ? 'italic' : 'normal'
                 }}
-                placeholder={isBlocked ? 'Contacto bloqueado' : 'Escribe un mensaje... (Enter para enviar o Ctrl+V para pegar foto)'}
+                placeholder={isBlocked ? 'Contacto bloqueado' : isMobile ? 'Escribe un mensaje...' : 'Escribe un mensaje... (Enter para enviar o Ctrl+V para pegar foto)'}
                 value={inputText}
                 disabled={isBlocked}
+                onFocus={() => {
+                  setShowEmoticons(false);
+                  setShowColors(false);
+                  setShowWinks(false);
+                }}
                 onChange={handleInputChange}
                 onPaste={handlePaste}
                 onKeyDown={(e) => {
