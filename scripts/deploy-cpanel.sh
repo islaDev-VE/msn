@@ -7,6 +7,7 @@ DEPLOY_PORT="${DEPLOY_PORT:-22}"
 DEPLOY_USER="${DEPLOY_USER:-lgsalced}"
 DEPLOY_KEY="${DEPLOY_KEY:-$HOME/.ssh/antigravity_msn_rsa}"
 REMOTE_APP_DIR="${REMOTE_APP_DIR:-/home/lgsalced/apps/msn}"
+REMOTE_DOCROOT="${REMOTE_DOCROOT:-/home/lgsalced/msn.isladev.site}"
 
 SSH_OPTS=(-i "$DEPLOY_KEY" -p "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
 
@@ -33,15 +34,19 @@ rsync -az --delete \
 scp -i "$DEPLOY_KEY" -P "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
   deploy/cpanel/start.sh "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_APP_DIR}/start.sh"
 
-echo "==> 3. Actualizando dependencias Python y reiniciando uvicorn..."
+echo "==> 3. Actualizando dependencias Python, puente proxy PHP y reiniciando uvicorn..."
+APP_PORT_REMOTE=$(ssh "${SSH_OPTS[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" "grep -E '^PORT=' '${REMOTE_APP_DIR}/.env' | cut -d= -f2")
+sed "s/__APP_PORT__/${APP_PORT_REMOTE}/g" deploy/cpanel/proxy.php | ssh "${SSH_OPTS[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" "cat > '${REMOTE_DOCROOT}/proxy.php'"
+scp -i "$DEPLOY_KEY" -P "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+  deploy/cpanel/htaccess.proxy "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_DOCROOT}/.htaccess"
+
 ssh "${SSH_OPTS[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" "
   set -euo pipefail
   chmod +x '${REMOTE_APP_DIR}/start.sh'
   '${REMOTE_APP_DIR}/.venv/bin/pip' install -q -r '${REMOTE_APP_DIR}/requirements.txt'
   '${REMOTE_APP_DIR}/start.sh' --restart
-  APP_PORT=\$(grep -E '^PORT=' '${REMOTE_APP_DIR}/.env' | cut -d= -f2)
   for _ in \$(seq 1 40); do
-    if curl -fsS \"http://127.0.0.1:\${APP_PORT}/api/health\"; then
+    if curl -fsS \"http://127.0.0.1:${APP_PORT_REMOTE}/api/health\"; then
       echo
       exit 0
     fi
